@@ -40,6 +40,8 @@ window.WORKBENCH_DATA = {
       industry: "动态随机存取存储器（DRAM）研发、设计、制造与销售",
       tagline: "深化主案例｜制造与存储",
       fictitious: false,
+      website: "https://www.cxmt.com/",
+      websiteLabel: "访问长鑫科技官网",
       facts: [
         ["研究对象", "长鑫科技集团股份有限公司"],
         ["主要材料", "2026年7月22日招股说明书、2026年10月31日第三季度报告"],
@@ -53,14 +55,17 @@ window.WORKBENCH_DATA = {
           short: "招股说明书",
           date: "2026-07-22",
           url: "https://static.cninfo.com.cn/finalpage/2026-07-22/1225435990.PDF",
+          officialUrl: "https://static.cninfo.com.cn/finalpage/2026-07-22/1225435990.PDF",
           note: "巨潮资讯公开披露文件"
         },
         cx_q3: {
           title: "长鑫科技集团股份有限公司2026年第三季度报告",
           short: "2026年第三季度报告",
           date: "2026-10-31",
-          url: "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649723.PDF",
-          note: "巨潮资讯公开披露文件；季报未经审计"
+          url: "docs/changxin_q3_annotated.pdf",
+          officialUrl: "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649723.PDF",
+          annotated: true,
+          note: "系统提供的公开披露标注副本；季报未经审计"
         }
       },
       themes: ["收入与回款", "利润与现金", "研发投入"],
@@ -159,6 +164,8 @@ window.WORKBENCH_DATA = {
       industry: "图书发行、报刊广告及文化传媒相关业务",
       tagline: "迁移案例｜文化传媒",
       fictitious: false,
+      website: "http://www.xhmedia.com",
+      websiteLabel: "访问新华传媒官网",
       facts: [
         ["研究对象", "上海新华传媒股份有限公司"],
         ["主要材料", "2025年年度报告、2026年9月4日披露的监管问询回复"],
@@ -170,14 +177,17 @@ window.WORKBENCH_DATA = {
           title: "上海新华传媒股份有限公司2025年年度报告",
           short: "2025年年度报告",
           date: "2026-03-31",
-          url: "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058238.PDF",
-          note: "巨潮资讯公开披露文件"
+          url: "docs/xinhua_ar_annotated.pdf",
+          officialUrl: "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058238.PDF",
+          annotated: true,
+          note: "系统提供的公开披露标注副本"
         },
         xh_reply: {
           title: "新华传媒关于2025年年度报告的信息披露监管问询函的回复公告",
           short: "监管问询回复",
           date: "2026-09-04",
           url: "https://static.cninfo.com.cn/finalpage/2026-09-05/1225548425.PDF",
+          officialUrl: "https://static.cninfo.com.cn/finalpage/2026-09-05/1225548425.PDF",
           note: "用于事后对照，不输入独立盲测"
         }
       },
@@ -255,9 +265,9 @@ window.WORKBENCH_DATA = {
             quote: "报刊及广告收入下降，主要系报告期内受教育部及上海市教委发布关于教辅改革的政策影响，导致学校报刊订阅量急剧下降所致；报刊及广告成本上升、毛利率下降，主要系广告收入下降，上年同期部分编辑费、外部制作费在销售费用列示，本报告期审计调整至成本列示所致。"
           },
           evidence: [
-            { label: "报刊及广告营业收入", value: "0.164亿元", note: "同比下降30.64%。", doc: "xh_ar", page: 16 },
-            { label: "报刊及广告营业成本", value: "0.0849亿元", note: "同比上升30.87%。", doc: "xh_ar", page: 16 },
-            { label: "该业务毛利率", value: "48.22%", note: "同比减少24.34个百分点。", doc: "xh_ar", page: 16 },
+            { label: "报刊及广告营业收入", value: "0.164亿元", note: "同比下降30.64%。", doc: "xh_ar", page: 17 },
+            { label: "报刊及广告营业成本", value: "0.0849亿元", note: "同比上升30.87%。", doc: "xh_ar", page: 17 },
+            { label: "该业务毛利率", value: "48.22%", note: "同比减少24.34个百分点。", doc: "xh_ar", page: 17 },
             { label: "图书业务营业收入", value: "12.31亿元", note: "同比增加2.13%，是收入主体。", doc: "xh_ar", page: 16 }
           ],
           calculations: [
@@ -276,6 +286,8 @@ window.WORKBENCH_DATA = {
       industry: "农药原药、制剂及精细化工中间体",
       tagline: "迁移案例｜精细化工",
       fictitious: false,
+      website: "http://www.chinaguangxin.com",
+      websiteLabel: "访问广信股份官网",
       facts: [
         ["研究对象", "安徽广信农化股份有限公司"],
         ["主要材料", "2025年年度报告、2026年8月14日披露的监管问询回复"],
@@ -287,14 +299,17 @@ window.WORKBENCH_DATA = {
           title: "安徽广信农化股份有限公司2025年年度报告",
           short: "2025年年度报告",
           date: "2026-04-27",
-          url: "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197864.PDF",
-          note: "巨潮资讯公开披露文件"
+          url: "docs/guangxin_ar_annotated.pdf",
+          officialUrl: "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197864.PDF",
+          annotated: true,
+          note: "系统提供的公开披露标注副本"
         },
         gx_reply: {
           title: "广信股份关于2025年年度报告的信息披露监管问询函的回复公告",
           short: "监管问询回复",
           date: "2026-08-14",
           url: "https://static.cninfo.com.cn/finalpage/2026-08-15/1225474775.PDF",
+          officialUrl: "https://static.cninfo.com.cn/finalpage/2026-08-15/1225474775.PDF",
           note: "用于事后对照，不输入独立盲测"
         }
       },
