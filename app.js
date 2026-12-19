@@ -600,7 +600,7 @@
         </div>
         <div class="section-head"><div><span class="eyebrow">监管问询回溯对照</span><h2>独立证据卡覆盖了多少真实监管问题</h2></div><p>覆盖以监管回复中的“大问题”主题为单位。只能说明本次小样本盲测，不能代表系统发现全部疑点的能力。</p></div>
         <div class="bar-panel">
-          ${DATA.benchmark.rows.map(row => row.company === "长鑫科技" ? `<div class="bar-row"><strong>长鑫科技</strong><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-val">无基准</span></div>` : `<div class="bar-row"><strong>${esc(row.company)} 直接覆盖</strong><div class="bar-track"><div class="bar-fill" style="width:${row.company === "广信股份" ? 25 : 0}%"></div></div><span class="bar-val">${esc(row.direct)}</span></div><div class="bar-row"><strong>${esc(row.company)} 部分关联</strong><div class="bar-track"><div class="bar-fill gold" style="width:${row.company === "广信股份" ? 12.5 : 0}%"></div></div><span class="bar-val">${esc(row.partial)}</span></div>`).join("")}
+          ${DATA.benchmark.rows.map(row => row.company === "长鑫科技" ? `<div class="bar-row"><strong>长鑫科技</strong><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-val">无基准</span></div>` : `<div class="bar-row"><strong>${esc(row.company)} 直接覆盖</strong><div class="bar-track"><div class="bar-fill" style="width:${row.company === "广信股份" ? 25 : 0}%"></div></div><span class="bar-val">${esc(row.direct)}</span></div><div class="bar-row"><strong>${esc(row.company)} 部分关联</strong><div class="bar-track"><div class="bar-fill gold" style="width:${row.company === "广信股份" ? 25 : 0}%"></div></div><span class="bar-val">${esc(row.partial)}</span></div>`).join("")}
         </div>
         <div class="compare-table-wrap">
           <table class="compare-table">
