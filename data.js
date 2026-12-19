@@ -73,7 +73,7 @@ window.WORKBENCH_DATA = {
         {
           id: "CX01",
           company: "changxin",
-          title: "供不应求与量价齐升能否同时从回款中找到对应证据",
+          title: "收入增长有没有回款支持",
           theme: "收入与回款",
           status: "direct",
           statusLabel: "有直接数字对应",
@@ -101,7 +101,7 @@ window.WORKBENCH_DATA = {
         {
           id: "CX02",
           company: "changxin",
-          title: "高利润中有多少归属于母公司，多少需要继续投入资本开支",
+          title: "利润归谁，现金投向哪里",
           theme: "利润与现金",
           status: "direct",
           statusLabel: "有直接数字对应并含结构提示",
@@ -131,7 +131,7 @@ window.WORKBENCH_DATA = {
         {
           id: "CX03",
           company: "changxin",
-          title: "研发投入增长73%与研发费用增长36%为什么不相同",
+          title: "研发投入与研发费用为何不同",
           theme: "研发投入",
           status: "direct",
           statusLabel: "总额可核对，需区分费用化与资本化",
@@ -196,7 +196,7 @@ window.WORKBENCH_DATA = {
         {
           id: "XH01",
           company: "xinhua",
-          title: "利润总额下降，归母净利润却上升：非经常性损益是重要线索",
+          title: "利润总额下降，归母净利润为何上升",
           theme: "利润与非经常性损益",
           status: "difference",
           statusLabel: "存在需要解释的结构差异",
@@ -225,7 +225,7 @@ window.WORKBENCH_DATA = {
         {
           id: "XH02",
           company: "xinhua",
-          title: "全年经营现金为正，但增量高度集中在第四季度",
+          title: "全年现金流为何集中在第四季度",
           theme: "季度现金流",
           status: "difference",
           statusLabel: "存在需要解释的时间分布",
@@ -253,7 +253,7 @@ window.WORKBENCH_DATA = {
         {
           id: "XH03",
           company: "xinhua",
-          title: "报刊广告收入下滑，会计列报调整又影响毛利率",
+          title: "报刊广告收入与毛利率为何同时下降",
           theme: "分业务收入",
           status: "direct",
           statusLabel: "有直接数字对应",
@@ -318,7 +318,7 @@ window.WORKBENCH_DATA = {
         {
           id: "GX01",
           company: "guangxin",
-          title: "“销量减少”的文字与“销售量增长”的表格不一致",
+          title: "“销量减少”与表格增长为何不一致",
           theme: "收入与销量",
           status: "difference",
           statusLabel: "存在需要解释的表述差异",
@@ -345,7 +345,7 @@ window.WORKBENCH_DATA = {
         {
           id: "GX02",
           company: "guangxin",
-          title: "收入下降但毛利率改善，经营现金流仍低于账面利润",
+          title: "毛利率改善，经营现金为何偏低",
           theme: "利润与现金",
           status: "direct",
           statusLabel: "有直接数字对应并含现金提示",
@@ -398,7 +398,7 @@ window.WORKBENCH_DATA = {
         {
           id: "DEMO01",
           company: "demo",
-          title: "教学演练：收入增长，但销售收现和应收账款呈不同方向",
+          title: "收入增长与回款不同步（虚构）",
           theme: "虚构演练",
           status: "difference",
           statusLabel: "教学用虚构差异",
