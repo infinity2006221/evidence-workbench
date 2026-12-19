@@ -411,7 +411,7 @@ window.WORKBENCH_DATA = {
     rows: [
       { company: "长鑫科技", questions: "无同期问询基准", blindCards: 3, direct: "不适用", partial: "不适用", note: "用于完整证据卡展示，不计算覆盖率。" },
       { company: "新华传媒", questions: "投资性房地产；应收账款；其他应收款；投资理财", blindCards: 3, direct: "0 / 4", partial: "0 / 4", note: "3张卡均未直接命中。利润结构、季度现金流和报刊广告经营信息仍有核查价值。" },
-      { company: "广信股份", questions: "主营业务及现金流；应收账款；货币资金及借款；存货及采购", blindCards: 2, direct: "1 / 4", partial: "1 / 4", note: "两张卡均围绕第1个大问题；未覆盖其余三个主题。" }
+      { company: "广信股份", questions: "主营业务及现金流；应收账款；货币资金及借款；存货及采购", blindCards: 2, direct: "1 / 4（25%）", partial: "1项（同一主题，25%）", note: "两张卡均围绕第1个大问题；部分关联不额外算作命中另一个问题。" }
     ],
     machineTiming: [
       ["长鑫科技", "招股书410页＋季报13页", "10.78秒", "批量解析用时；不含模型思考等待、人工阅读与复核。"],
