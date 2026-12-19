@@ -62,10 +62,9 @@ window.WORKBENCH_DATA = {
           title: "长鑫科技集团股份有限公司2026年第三季度报告",
           short: "2026年第三季度报告",
           date: "2026-10-31",
-          url: "docs/changxin_q3_annotated.pdf",
+          url: "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649723.PDF",
           officialUrl: "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649723.PDF",
-          annotated: true,
-          note: "系统提供的公开披露标注副本；季报未经审计"
+          note: "巨潮资讯公开披露文件；季报未经审计"
         }
       },
       themes: ["收入与回款", "利润与现金", "研发投入"],
@@ -177,10 +176,9 @@ window.WORKBENCH_DATA = {
           title: "上海新华传媒股份有限公司2025年年度报告",
           short: "2025年年度报告",
           date: "2026-03-31",
-          url: "docs/xinhua_ar_annotated.pdf",
+          url: "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058238.PDF",
           officialUrl: "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058238.PDF",
-          annotated: true,
-          note: "系统提供的公开披露标注副本"
+          note: "巨潮资讯公开披露文件"
         },
         xh_reply: {
           title: "新华传媒关于2025年年度报告的信息披露监管问询函的回复公告",
@@ -299,10 +297,9 @@ window.WORKBENCH_DATA = {
           title: "安徽广信农化股份有限公司2025年年度报告",
           short: "2025年年度报告",
           date: "2026-04-27",
-          url: "docs/guangxin_ar_annotated.pdf",
+          url: "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197864.PDF",
           officialUrl: "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197864.PDF",
-          annotated: true,
-          note: "系统提供的公开披露标注副本"
+          note: "巨潮资讯公开披露文件"
         },
         gx_reply: {
           title: "广信股份关于2025年年度报告的信息披露监管问询函的回复公告",
