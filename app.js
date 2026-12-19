@@ -145,7 +145,7 @@
 
   function sourceUrl(doc, page) {
     if (!doc.url) return "";
-    return `${doc.url}#page=${page}`;
+    return `${doc.url}${doc.annotated ? "?v=20261219c" : ""}#page=${page}`;
   }
 
   function openSource(docId, page) {
@@ -220,32 +220,26 @@
       <section class="page home-page">
         <div class="hero">
           <div>
-            <span class="eyebrow">人机协同 · 证据整理原型</span>
-            <h1>让说法与数字<br><em>一一对应</em>，把判断留给人</h1>
-            <p class="lead">工作台把管理层文字、相关会计数字、计算过程和正式披露出处放在同一张证据卡中。它不替您认定风险，更不替您判断造假。</p>
+            <h1>把说法<br>对上数字</h1>
+            <p class="lead">先看原文，再算数字，最后自己判断。</p>
             <div class="hero-actions">
               <button class="btn btn-primary" type="button" data-action="start-workbench">开始核查证据</button>
               <button class="btn btn-outline" type="button" data-action="go-compare">先看传统与智能方式对照</button>
             </div>
           </div>
           <aside class="hero-figure" aria-label="工作流程">
-            <h2>一张证据卡怎样形成</h2>
-            <div class="flow-row"><span class="flow-num">1</span><div><strong>摘录管理层说法</strong><small>保留原句、报告名称和页码</small></div></div>
-            <div class="flow-row"><span class="flow-num">2</span><div><strong>寻找相关会计数字</strong><small>标明期间、单位与口径</small></div></div>
-            <div class="flow-row"><span class="flow-num">3</span><div><strong>展示计算与可能解释</strong><small>计算由确定性程序核对</small></div></div>
-            <div class="flow-row"><span class="flow-num">4</span><div><strong>回到原文并保存人工判断</strong><small>人工智能只给建议，不代替责任</small></div></div>
+            <h2>一张证据卡</h2>
+            <div class="flow-row"><span class="flow-num">1</span><div><strong>原话</strong><small>保留原文与页位</small></div></div>
+            <div class="flow-row"><span class="flow-num">2</span><div><strong>数字</strong><small>标明期间与口径</small></div></div>
+            <div class="flow-row"><span class="flow-num">3</span><div><strong>计算</strong><small>公式、结果、参考意义</small></div></div>
+            <div class="flow-row"><span class="flow-num">4</span><div><strong>判断</strong><small>由使用者保存结论</small></div></div>
           </aside>
         </div>
-
-        <div class="principles" aria-label="三项原则">
-          <article class="principle"><b>客观陈列</b><p>说法是原文，数字可复算，颜色只表示证据状态，不表示公司好坏。</p></article>
-          <article class="principle"><b>优先点击</b><p>公司、主题、原文、人工判断均可点击选择。只有选择“其他理由”时才建议打字。</p></article>
-          <article class="principle"><b>责任清晰</b><p>紫色虚线框是人工智能建议；“认可、补充、保留”由使用者决定并保存。</p></article>
-        </div>
+        <p class="home-credo">只陈列证据与建议，不作造假判断。</p>
 
         <div class="section-head">
-          <div><span class="eyebrow">真实案例与教学演练</span><h2>选择一家公司</h2></div>
-          <p>3家真实公司均使用公开正式披露；另有1个全程标明的虚构教学演练，帮助第一次使用者练习。</p>
+          <div><h2>选择公司</h2></div>
+          <p>3家真实公司，另有1个明确标注的虚构演练。</p>
         </div>
         <div class="company-grid">
           ${DATA.companies.map(company => `
@@ -259,8 +253,8 @@
         </div>
 
         <div class="section-head">
-          <div><span class="eyebrow">已载入的公开材料</span><h2>原始语料规模</h2></div>
-          <p>系统预置经过人工核验的公开文件和已保存的人工智能提取结果；运行页面时不需要联网调用模型。</p>
+          <div><h2>原始材料</h2></div>
+          <p>公开披露文件，点击即可回原文。</p>
         </div>
         <div class="metric-grid">
           <div class="metric"><strong>${realCompanies.length}</strong><span>真实公司案例</span></div>
@@ -268,7 +262,7 @@
           <div class="metric"><strong>约${Math.round(DATA.meta.corpusCharacters / 10000)}万</strong><span>提取文本字符</span></div>
           <div class="metric"><strong>${DATA.meta.blindCards}</strong><span>盲测独立证据卡</span></div>
         </div>
-        <div class="honesty-note"><strong>系统边界：</strong>当前版本是可离线运行的课程原型。新公司需要按同样流程在开发阶段完成提取、人工核验后再载入；页面不承诺现场上传任意文件就会自动生成可靠结论。</div>
+        <div class="honesty-note">离线原型。新公司完成提取与核验后载入。</div>
       </section>`;
   }
 
@@ -277,7 +271,7 @@
     if (!state.cardId && company.cards[0]) state.cardId = company.cards[0].id;
     main.innerHTML = `
       <section class="page">
-        ${helpStrip("先点击公司和主题，再点击左侧一张证据卡。右侧可以打开正式报告原文、查看计算并保存您的判断。", "workbench")}
+        ${helpStrip("点击公司、主题和证据卡；页码可打开标注原文。", "workbench")}
         <div class="workbench-toolbar">
           <div class="company-tabs" aria-label="选择公司">
             ${DATA.companies.map(c => `<button type="button" class="company-tab ${c.id === company.id ? "active" : ""} ${c.fictitious ? "demo-tab" : ""}" data-company="${esc(c.id)}">${esc(c.name)}<small>${esc(c.fictitious ? "虚构演练" : c.code)}</small></button>`).join("")}
@@ -286,8 +280,8 @@
         <div class="company-summary">
           <div><h2>${esc(company.name)} <small style="font-weight:500;color:var(--muted)">${esc(company.code)}</small></h2><p>${esc(company.industry)}</p></div>
           <div class="summary-actions">
-            ${company.website ? `<a class="official-site" href="${esc(company.website)}" target="_blank" rel="noopener noreferrer">${esc(company.websiteLabel || "访问公司官网")}<span aria-hidden="true">↗</span></a>` : ""}
-            <button class="btn btn-ghost btn-sm" type="button" data-action="show-company-facts">查看材料说明</button>
+            ${company.website ? `<a class="official-site" href="${esc(company.website)}" target="_blank" rel="noopener noreferrer">${esc(company.websiteLabel || "访问官网")}</a>` : ""}
+            <button class="btn btn-ghost btn-sm" type="button" data-action="show-company-facts">材料说明</button>
           </div>
         </div>
         ${company.fictitious ? `<div class="fictitious-banner">教学演练｜以下名称、说法、数字和结论全部为虚构，不得引用到真实作业或投资判断。</div>` : ""}
@@ -376,7 +370,7 @@
       return `${v > 0 && hasNegative ? "+" : ""}${v.toFixed(digits)}`;
     };
     return `<div class="visual-panel">
-      <div class="visual-head"><div><span class="eyebrow">证据可视化</span><h4>${esc(spec.title)}</h4></div><span class="visual-unit">单位：${esc(spec.unit)}</span></div>
+      <div class="visual-head"><div><h4>${esc(spec.title)}</h4></div><span class="visual-unit">单位：${esc(spec.unit)}</span></div>
       ${spec.series.length > 1 ? `<div class="visual-legend">${spec.series.map((s, i) => `<span><i class="legend-dot ${s.tone}"></i>${esc(s.name)}</span>`).join("")}</div>` : ""}
       <div class="visual-plot ${hasNegative ? "dual-sign" : ""}" role="img" aria-label="${esc(spec.title)}">
         ${hasNegative ? `<div class="zero-line"></div>` : ""}
@@ -419,25 +413,24 @@
           ${company.fictitious ? `<span class="status-badge grey">虚构教学数据</span>` : ""}
         </div>
         <h2>${esc(card.title)}</h2>
-        <p>${esc(company.name)} · 本卡仅陈列证据，不输出公司风险评分。</p>
+        <p>${esc(company.name)}</p>
       </header>
       <div class="detail-body">
         <section class="detail-section">
-          <h3><span class="num">1</span>管理层说法与对应证据</h3>
-          <p class="pair-intro">左边是管理层怎样解释，右边是与这段解释有关的会计数字。点击任意数字右侧的页码，可直接打开带颜色标注的对应原文页。</p>
+          <h3><span class="num">1</span>说法与证据</h3>
           <div class="evidence-pair">
             <div class="claim-pane">
-              <div class="pane-title"><span>管理层怎么说</span><small>${esc(claimDoc.short)} · 第${card.claimSource.page}页</small></div>
-              <blockquote class="claim-box">“${esc(card.claim)}”<cite>${esc(claimDoc.short)}，第${card.claimSource.page}页，${esc(card.claimSource.name)}。卡片为便于阅读概括说法；下方保留披露摘录。</cite></blockquote>
+              <div class="pane-title"><span>管理层说法</span><small>${esc(claimDoc.short)}，第${card.claimSource.page}页</small></div>
+              <blockquote class="claim-box">“${esc(card.claim)}”<cite>${esc(card.claimSource.name)}</cite></blockquote>
               <div class="quote-label">披露原文摘录</div>
               <div class="quote-excerpt">${esc(card.claimSource.quote)}</div>
               <button type="button" class="source-link secondary" data-source="${esc(card.claimSource.doc)}" data-page="${card.claimSource.page}">${claimDoc.url ? `打开${claimDoc.annotated ? "标注" : ""}原文第${card.claimSource.page}页` : "虚构原文无外部链接"}</button>
             </div>
             <div class="facts-pane">
-              <div class="pane-title"><span>会计数字怎样对应</span><small>${claimDoc.annotated ? "原文数字已用暖金色标注" : "教学演练 · 全部虚构"}</small></div>
+              <div class="pane-title"><span>对应数字</span><small>${claimDoc.annotated ? "暖金色为系统标注" : "全部虚构"}</small></div>
               <div class="evidence-grid">
                 ${card.evidence.map((item, i) => `<article class="fact">
-                  <div class="fact-label"><span class="fact-match">对应 ${String(i + 1).padStart(2, "0")}</span>${esc(item.label)}${company.documents[item.doc].url ? `<button type="button" class="inline-source" data-source="${esc(item.doc)}" data-page="${item.page}">${company.documents[item.doc].annotated ? "标注" : "原文"}第${item.page}页</button>` : ""}</div>
+                  <div class="fact-label"><span class="fact-match">${String(i + 1).padStart(2, "0")}</span>${esc(item.label)}${company.documents[item.doc].url ? `<button type="button" class="inline-source" data-source="${esc(item.doc)}" data-page="${item.page}">${company.documents[item.doc].annotated ? "标注" : "原文"}第${item.page}页</button>` : ""}</div>
                   <strong class="fact-value">${esc(item.value)}</strong>
                   <div class="fact-note">${esc(item.note)}</div>
                 </article>`).join("")}
@@ -446,36 +439,35 @@
           </div>
         </section>
         <section class="detail-section">
-          <h3><span class="num">2</span>这些数字怎样计算、有什么参考意义</h3>
-          <p class="pair-intro">每个计算先写清“算什么”，再解释“怎么看”，最后说明它与上方哪组说法和数字有关。</p>
+          <h3><span class="num">2</span>数据及参考建议</h3>
           <div class="calc-list">
             ${card.calculations.map((item, i) => {
               const guide = guides[i] || [item.note, "请结合原始上下文理解该计算。", "该计算用于把上方相关数字转换成更便于比较的关系。"];
               return `<article class="calc-card">
-                <div class="calc-top"><span class="calc-tag">计算 ${String(i + 1).padStart(2, "0")}</span><div><strong>${esc(item.label)}</strong><span class="calc-expression">${esc(item.formula)}</span></div><span class="calc-result">${esc(item.result)}</span></div>
+                <div class="calc-top"><div><strong>${esc(item.label)}</strong><span class="calc-expression">${esc(item.formula)}</span></div><span class="calc-result">${esc(item.result)}</span></div>
                 <div class="calc-guide">
-                  <div><b>计算的是什么</b><p>${esc(guide[0])}</p></div>
-                  <div><b>结果怎样参考</b><p>${esc(guide[1])}</p></div>
-                  <div><b>与上方证据的关系</b><p>${esc(guide[2])}</p></div>
+                  <div><b>算什么</b><p>${esc(guide[0])}</p></div>
+                  <div><b>怎么参考</b><p>${esc(guide[1])}</p></div>
+                  <div><b>对应证据</b><p>${esc(guide[2])}</p></div>
                 </div>
-                ${item.note ? `<p class="calc-note"><strong>口径提醒：</strong>${esc(item.note)}</p>` : ""}
+                ${item.note ? `<p class="calc-note"><strong>口径：</strong>${esc(item.note)}</p>` : ""}
               </article>`;
             }).join("")}
           </div>
           ${visualHtml}
         </section>
         <section class="detail-section">
-          <h3><span class="num">3</span>如何综合理解这些证据</h3>
+          <h3><span class="num">3</span>证据解读</h3>
           <p class="assessment">${esc(card.assessment)}</p>
         </section>
         <section class="detail-section">
-          <h3><span class="num">4</span>后续核查建议</h3>
+          <h3><span class="num">4</span>核查建议</h3>
           <div class="ai-box">
             <ul>${card.suggestions.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
           </div>
         </section>
         <section class="detail-section">
-          <h3><span class="num">5</span>我的复核判断</h3>
+          <h3><span class="num">5</span>我的判断</h3>
           <div class="review-box">
             <div class="decision-buttons" role="group" aria-label="选择判断">
               ${decisionOptions.map(d => `<button type="button" class="decision-btn ${draft.decision === d ? "active" : ""}" data-decision="${esc(d)}">${esc(d)}</button>`).join("")}
@@ -500,11 +492,11 @@
           </div>
         </section>
         <section class="detail-section">
-          <h3><span class="num">6</span>原始文件入口</h3>
+          <h3><span class="num">6</span>原始文件</h3>
           <div class="source-strip">
             ${Object.entries(company.documents).filter(([,doc]) => doc.url).map(([id,doc]) => `<button type="button" class="source-link" data-source="${esc(id)}" data-page="1">${esc(doc.short)} · ${esc(doc.date)}${doc.annotated ? " · 标注副本" : ""}</button>${doc.officialUrl && doc.annotated ? `<a class="source-link secondary" href="${esc(doc.officialUrl)}" target="_blank" rel="noopener noreferrer">官方原件</a>` : ""}`).join("")}
           </div>
-          <p class="source-note">标注副本以正式公开披露文件为基础，仅用暖金色底色标出本卡引用的数字与原文位置；彩色标注是系统添加，不属于官方原件。在线查看需网络，离线包内同样包含标注副本。</p>
+          <p class="source-note">标注为系统添加，官方原件不变。</p>
         </section>
       </div>`;
     panel.querySelectorAll("[data-source]").forEach(btn => btn.addEventListener("click", () => openSource(btn.dataset.source, Number(btn.dataset.page || 1))));
@@ -677,10 +669,10 @@
     ];
     main.innerHTML = `
       <section class="page">
-        ${helpStrip("本页用同一套材料说明两种工作方式的差别。柱形表示覆盖或工作量，不表示公司风险。", "compare")}
+        ${helpStrip("对照两种工作方式的成本、深度与覆盖。", "compare")}
         <div class="compare-intro">
-          <div><span class="eyebrow" style="color:#9ddbd2">传统人工查读与智能辅助证据整理</span><h1>变化不在替人作结论，而在证据怎样被找到、连接和核对</h1><p>传统方法并非无效，它擅长专业判断；困难在于大量重复查找、跨文件对应和记录出处。系统把这一部分变成可点击、可追溯的证据卡。</p></div>
-          <div class="big-number"><strong>${DATA.meta.corpusPages}页</strong><span>已载入原始披露文件总页数；预计算模型结果后，本地网页只做检索、展示、计算核对与保存。</span></div>
+          <div><h1>传统查读与智能整理</h1><p>把重复查找交给程序，把专业判断留给人。</p></div>
+          <div class="big-number"><strong>${DATA.meta.corpusPages}页</strong><span>已载入公开披露文件</span></div>
         </div>
         <div class="metric-grid">
           <div class="metric"><strong>${DATA.meta.blindCards}张</strong><span>先保存的人工智能盲测证据卡</span></div>
@@ -688,14 +680,14 @@
           <div class="metric"><strong>100%</strong><span>真实证据卡均附可点击的原文页入口（网络可用时）</span></div>
           <div class="metric"><strong>0分</strong><span>系统不给公司打“造假风险分”</span></div>
         </div>
-        <div class="section-head"><div><span class="eyebrow">工作过程对照</span><h2>同样一项说法，两种方式分别怎么做</h2></div></div>
+        <div class="section-head"><div><h2>工作过程</h2></div></div>
         <div class="compare-table-wrap">
           <table class="compare-table">
             <thead><tr><th style="width:18%">比较维度</th><th>传统人工查读</th><th>本系统的人工智能辅助证据整理</th></tr></thead>
             <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
           </table>
         </div>
-        <div class="section-head"><div><span class="eyebrow">规模与计时</span><h2>机器实测与人工工作量的差别</h2></div><p>计时只记录本次制作会话中文件批量解析的工具耗时，不包含模型思考等待、研究者阅读和人工复核，不能外推为所有人的平均节省时间。</p></div>
+        <div class="section-head"><div><h2>规模与计时</h2></div><p>仅统计机器解析，不含人工复核。</p></div>
         <div class="bar-panel">
           <div class="bar-row"><strong>长鑫：招股书＋季报</strong><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">423页</span></div>
           <div class="bar-row"><strong>新华传媒：年报＋问询回复</strong><div class="bar-track"><div class="bar-fill" style="width:59.8%"></div></div><span class="bar-val">253页</span></div>
@@ -708,7 +700,7 @@
             <tbody>${DATA.benchmark.machineTiming.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
           </table>
         </div>
-        <div class="section-head"><div><span class="eyebrow">监管问询回溯对照</span><h2>独立证据卡覆盖了多少真实监管问题</h2></div><p>覆盖以监管回复中的“大问题”主题为单位。只能说明本次小样本盲测，不能代表系统发现全部疑点的能力。</p></div>
+        <div class="section-head"><div><h2>监管问题覆盖</h2></div><p>按监管回复中的大问题主题统计。</p></div>
         <div class="bar-panel">
           ${DATA.benchmark.rows.map(row => row.company === "长鑫科技" ? `<div class="bar-row"><strong>长鑫科技</strong><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-val">无基准</span></div>` : `<div class="bar-row"><strong>${esc(row.company)} 直接覆盖</strong><div class="bar-track"><div class="bar-fill" style="width:${row.company === "广信股份" ? 25 : 0}%"></div></div><span class="bar-val">${esc(row.direct)}</span></div><div class="bar-row"><strong>${esc(row.company)} 部分关联</strong><div class="bar-track"><div class="bar-fill gold" style="width:${row.company === "广信股份" ? 25 : 0}%"></div></div><span class="bar-val">${esc(row.partial)}</span></div>`).join("")}
         </div>
@@ -718,28 +710,28 @@
             <tbody>${DATA.benchmark.rows.map(row => `<tr><td>${esc(row.company)}</td><td>${row.blindCards}张</td><td>${esc(row.direct)}</td><td>${esc(row.partial)}</td><td>${esc(row.note)}</td></tr>`).join("")}</tbody>
           </table>
         </div>
-        <p class="honesty-note" style="margin-top:1rem"><strong>怎样理解“没有命中”：</strong>新华传媒的独立证据卡关注利润结构、季度现金流和报刊广告，没有覆盖监管后来问到的投资性房地产、应收款和投资理财。这提醒我们：系统适合帮助人看见证据、减少整理成本，不能把“未发现问题”当成“公司没有问题”。</p>
+        <p class="honesty-note" style="margin-top:1rem">新华传媒未命中，不代表公司没有问题；系统只陈列证据。</p>
       </section>`;
   }
 
   function renderGuide() {
     const topics = [
-      ["start", "开始使用"], ["check", "核查与保存"], ["colors", "颜色与标记"], ["errors", "常见错误"], ["compare", "传统与智能对照"], ["reset", "重置与导出"]
+      ["start", "开始"], ["check", "核查"], ["colors", "标记"], ["errors", "注意"], ["compare", "对照"], ["reset", "保存与重置"]
     ];
     const topic = state.guideTopic;
     let content = "";
     if (topic === "start") {
-      content = `<h1>使用说明：第一次进入</h1><p class="lead">本系统优先点击操作。除按关键词筛选、选择“其他理由”后的补充说明之外，不需要打字。</p>${DATA.help.steps.map((s,i)=>`<div class="guide-step"><span>${i+1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></div>`).join("")}<h2>重新打开教学提示</h2><p>首次进入时显示三步教学。点击“跳过”或“知道了”后不再自动弹出；以后可点击页面右上角“使用说明”，或刷新后从本页重新阅读。</p>`;
+      content = `<h1>第一次使用</h1><p class="lead">点击即可完成主要操作。</p>${DATA.help.steps.map((s,i)=>`<div class="guide-step"><span>${i+1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></div>`).join("")}<h2>重新打开教学</h2><p>右上角“使用说明”可随时重新打开。</p>`;
     } else if (topic === "check") {
-      content = `<h1>按任务查看：核查一家公司</h1><div class="guide-step"><span>1</span><div><h3>在首页点击公司卡片，或在工作台顶部的按钮中切换公司</h3><p>公司名、股票代码、行业和材料范围会随选择改变。教学演练使用紫色虚线标识。</p></div></div><div class="guide-step"><span>2</span><div><h3>点击主题按钮</h3><p>“全部”显示全部卡；点击某一主题只显示相关证据。想按原文词语查找时，才点击“按原文关键词筛选”。</p></div></div><div class="guide-step"><span>3</span><div><h3>点击左侧证据卡</h3><p>右侧按“说法原文—相关数字—可复算关系—证据解读—人工智能建议—人工判断—原始文件”展示。</p></div></div><div class="guide-step"><span>4</span><div><h3>点击页码，打开正式报告</h3><p>链接会尝试打开公开原件并定位到PDF对应页。核对时同时看卡片摘录和原文上下文；链接失败时到巨潮资讯按公司代码和报告标题搜索。</p></div></div><div class="guide-step"><span>5</span><div><h3>点击判断与理由，再点击“保存我的判断”</h3><p>保存成功或失败都会提示。记录只存在当前浏览器，不会上传到任何服务器。</p></div></div>`;
+      content = `<h1>核查与保存</h1><div class="guide-step"><span>1</span><div><h3>点击公司</h3><p>公司名称右侧可打开官网，“材料说明”列出文件范围。</p></div></div><div class="guide-step"><span>2</span><div><h3>点击主题和证据卡</h3><p>卡片按“说法与证据、数据及参考建议、证据解读、核查建议、我的判断、原始文件”展示。</p></div></div><div class="guide-step"><span>3</span><div><h3>点击标注页码</h3><p>打开带暖金色数字高亮的公开披露副本；官方原件链接同时保留。</p></div></div><div class="guide-step"><span>4</span><div><h3>点击判断与理由，再保存</h3><p>记录只保存在当前浏览器，可导出摘要。</p></div></div>`;
     } else if (topic === "colors") {
-      content = `<h1>颜色、徽标与虚构数据标记</h1><p class="lead">颜色表示证据怎样对应，不表示公司好坏。系统没有“红色舞弊风险”评分。</p><div class="color-key">${DATA.help.colors.map((c,i)=>{const cls=["teal","gold","grey","purple","red"][i]; return `<div class="color-item"><span class="swatch ${cls}"></span><div><strong>${esc(c.name)}：${esc(c.meaning.split("。")[0])}</strong><p>${esc(c.meaning)}</p></div></div>`;}).join("")}</div><h2>虚构数据怎样识别</h2><p>虚构演练公司卡片使用紫色虚线、名称带“演示”、顶部持续显示“全部为虚构”横幅，所有证据卡还带“虚构教学数据”徽标。虚构演练没有任何真实外部链接，不能计入论文实证结果。</p>`;
+      content = `<h1>颜色与标记</h1><div class="color-key">${DATA.help.colors.map((c,i)=>{const cls=["teal","gold","grey","purple","red"][i]; return `<div class="color-item"><span class="swatch ${cls}"></span><div><strong>${esc(c.name)}</strong><p>${esc(c.meaning.split("。")[0])}</p></div></div>`;}).join("")}</div><h2>虚构演练</h2><p>星河演示科技全部为虚构，仅用于练习，不进入研究结果。</p>`;
     } else if (topic === "errors") {
-      content = `<h1>常见错误与正确做法</h1><p class="lead">这些错误比点错按钮更需要避免，因为它们会改变对证据的理解。</p><ol class="warning-list">${DATA.help.errors.map(e=>`<li>${esc(e)}</li>`).join("")}</ol><h2>怎么看计时</h2><p>机器批量解析很快，但人工智能生成证据卡、人工阅读和复核也需要时间。对照页把机器解析用时与完整工作流程分开说明，不把“页面打开快”写成“全部工作只需几秒”。</p>`;
+      content = `<h1>常见错误</h1><ol class="warning-list">${DATA.help.errors.map(e=>`<li>${esc(e)}</li>`).join("")}</ol>`;
     } else if (topic === "compare") {
-      content = `<h1>按任务查看：传统方法与智能辅助对照</h1><p class="lead">论文核心是比较工作方式，而不是宣称系统自动判断一家公司有问题。</p><ol class="warning-list"><li><strong>传统人工：</strong>打开报告，检索与阅读，复制数字，手工计算，再记录页码与判断。</li><li><strong>智能整理：</strong>先把文件转成可检索文本，由大模型辅助提取候选说法和证据，再由确定性程序计算，最后形成可点击证据卡。</li><li><strong>人工复核：</strong>核对页码、单位、期间、口径和原文上下文，决定证据是否充分。</li></ol><p>点击顶部“对照结果”可查看三种真实公司材料规模、机器解析实测、过程差别和监管问题覆盖率。覆盖率不高正是需要保留的局限性。</p>`;
+      content = `<h1>传统与智能对照</h1><ol class="warning-list"><li><strong>传统人工：</strong>查找、阅读、复制数字、手工计算并记录出处。</li><li><strong>智能整理：</strong>批量提取候选说法和数字，再由程序计算。</li><li><strong>人工复核：</strong>核对页位、单位、期间和口径，决定证据是否充分。</li></ol><p>顶部“对照结果”展示材料规模、计时和覆盖率。</p>`;
     } else {
-      content = `<h1>保存、导出、重置与失败处理</h1><h2>保存人工判断</h2><p>点击判断和理由后保存。成功时页面右下角出现“保存成功”提示，证据列表也显示已保存标签；失败时会用红色提示说明可能原因。</p><h2>浏览器本地存储</h2><p>判断记录保存在当前浏览器。换浏览器、清除浏览数据或使用无痕模式可能看不到原记录。重要判断请先用“导出当前公司核查摘要”保存文本。</p><h2>会清除内容的操作</h2><ol class="warning-list"><li>“清除当前公司复核记录”：删除当前公司已保存判断，保留原始证据卡。</li><li>“清除全部复核记录”：删除所有公司的人工判断。</li><li>“重置虚构教学数据”：只重置虚构演练的保存状态，不影响真实公司记录。</li></ol><p>三个操作都会先弹出确认窗口；点击取消不会改变内容。</p><h2>常见失败</h2><p><strong>原文打不开：</strong>检查网络，或到巨潮资讯搜索同一公告；卡片中的摘录仍可核对。<br><strong>保存失败：</strong>检查浏览器是否禁用本地存储或磁盘空间是否已满。<br><strong>导出失败：</strong>浏览器可能拦截了下载，请允许下载后重试。</p>`;
+      content = `<h1>保存与重置</h1><h2>保存</h2><p>选择判断和理由后保存。记录只存在于当前浏览器，重要内容请先导出摘要。</p><h2>清除</h2><p>清除当前公司、清除全部、重置虚构演练都会先确认；取消不改变记录。</p><h2>常见失败</h2><p><strong>原文打不开：</strong>刷新页面后重试，或使用证据卡中的官方原件链接。<br><strong>保存失败：</strong>检查浏览器是否允许本地存储。<br><strong>导出失败：</strong>允许浏览器下载后重试。</p>`;
     }
     main.innerHTML = `
       <section class="page">
