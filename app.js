@@ -145,7 +145,7 @@
 
   function sourceUrl(doc, page) {
     if (!doc.url) return "";
-    return `${doc.url}${doc.annotated ? "?v=20261219c" : ""}#page=${page}`;
+    return doc.officialUrl || doc.url;
   }
 
   function openSource(docId, page) {
@@ -271,7 +271,7 @@
     if (!state.cardId && company.cards[0]) state.cardId = company.cards[0].id;
     main.innerHTML = `
       <section class="page">
-        ${helpStrip("点击公司、主题和证据卡；页码可打开标注原文。", "workbench")}
+        ${helpStrip("点击公司、主题和证据卡；页码提示原文位置。", "workbench")}
         <div class="workbench-toolbar">
           <div class="company-tabs" aria-label="选择公司">
             ${DATA.companies.map(c => `<button type="button" class="company-tab ${c.id === company.id ? "active" : ""} ${c.fictitious ? "demo-tab" : ""}" data-company="${esc(c.id)}">${esc(c.name)}<small>${esc(c.fictitious ? "虚构演练" : c.code)}</small></button>`).join("")}
@@ -424,13 +424,13 @@
               <blockquote class="claim-box">“${esc(card.claim)}”<cite>${esc(card.claimSource.name)}</cite></blockquote>
               <div class="quote-label">披露原文摘录</div>
               <div class="quote-excerpt">${esc(card.claimSource.quote)}</div>
-              <button type="button" class="source-link secondary" data-source="${esc(card.claimSource.doc)}" data-page="${card.claimSource.page}">${claimDoc.url ? `打开${claimDoc.annotated ? "标注" : ""}原文第${card.claimSource.page}页` : "虚构原文无外部链接"}</button>
+              <button type="button" class="source-link secondary" data-source="${esc(card.claimSource.doc)}" data-page="${card.claimSource.page}">${claimDoc.url ? `打开${claimDoc.short}` : "虚构原文无外部链接"}</button>
             </div>
             <div class="facts-pane">
-              <div class="pane-title"><span>对应数字</span><small>${claimDoc.annotated ? "暖金色为系统标注" : "全部虚构"}</small></div>
+              <div class="pane-title"><span>对应数字</span><small>${claimDoc.url ? "打开报告后按页码查找" : "全部虚构"}</small></div>
               <div class="evidence-grid">
                 ${card.evidence.map((item, i) => `<article class="fact">
-                  <div class="fact-label"><span class="fact-match">${String(i + 1).padStart(2, "0")}</span>${esc(item.label)}${company.documents[item.doc].url ? `<button type="button" class="inline-source" data-source="${esc(item.doc)}" data-page="${item.page}">${company.documents[item.doc].annotated ? "标注" : "原文"}第${item.page}页</button>` : ""}</div>
+                  <div class="fact-label"><span class="fact-match">${String(i + 1).padStart(2, "0")}</span>${esc(item.label)}${company.documents[item.doc].url ? `<button type="button" class="inline-source" data-source="${esc(item.doc)}" data-page="${item.page}" title="打开原始报告文件，在第${item.page}页附近查找">第${item.page}页</button>` : ""}</div>
                   <strong class="fact-value">${esc(item.value)}</strong>
                   <div class="fact-note">${esc(item.note)}</div>
                 </article>`).join("")}
@@ -494,9 +494,9 @@
         <section class="detail-section">
           <h3><span class="num">6</span>原始文件</h3>
           <div class="source-strip">
-            ${Object.entries(company.documents).filter(([,doc]) => doc.url).map(([id,doc]) => `<button type="button" class="source-link" data-source="${esc(id)}" data-page="1">${esc(doc.short)} · ${esc(doc.date)}${doc.annotated ? " · 标注副本" : ""}</button>${doc.officialUrl && doc.annotated ? `<a class="source-link secondary" href="${esc(doc.officialUrl)}" target="_blank" rel="noopener noreferrer">官方原件</a>` : ""}`).join("")}
+            ${Object.entries(company.documents).filter(([,doc]) => doc.url).map(([id,doc]) => `<button type="button" class="source-link" data-source="${esc(id)}" data-page="1">${esc(doc.short)} · ${esc(doc.date)}</button>`).join("")}
           </div>
-          <p class="source-note">标注为系统添加，官方原件不变。</p>
+          <p class="source-note">按钮打开巨潮资讯官方PDF；请在报告内按证据旁列出的页码查找。</p>
         </section>
       </div>`;
     panel.querySelectorAll("[data-source]").forEach(btn => btn.addEventListener("click", () => openSource(btn.dataset.source, Number(btn.dataset.page || 1))));
@@ -723,7 +723,7 @@
     if (topic === "start") {
       content = `<h1>第一次使用</h1><p class="lead">点击即可完成主要操作。</p>${DATA.help.steps.map((s,i)=>`<div class="guide-step"><span>${i+1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></div>`).join("")}<h2>重新打开教学</h2><p>右上角“使用说明”可随时重新打开。</p>`;
     } else if (topic === "check") {
-      content = `<h1>核查与保存</h1><div class="guide-step"><span>1</span><div><h3>点击公司</h3><p>公司名称右侧可打开官网，“材料说明”列出文件范围。</p></div></div><div class="guide-step"><span>2</span><div><h3>点击主题和证据卡</h3><p>卡片按“说法与证据、数据及参考建议、证据解读、核查建议、我的判断、原始文件”展示。</p></div></div><div class="guide-step"><span>3</span><div><h3>点击标注页码</h3><p>打开带暖金色数字高亮的公开披露副本；官方原件链接同时保留。</p></div></div><div class="guide-step"><span>4</span><div><h3>点击判断与理由，再保存</h3><p>记录只保存在当前浏览器，可导出摘要。</p></div></div>`;
+      content = `<h1>核查与保存</h1><div class="guide-step"><span>1</span><div><h3>点击公司</h3><p>公司名称右侧可打开官网，“材料说明”列出文件范围。</p></div></div><div class="guide-step"><span>2</span><div><h3>点击主题和证据卡</h3><p>卡片按“说法与证据、数据及参考建议、证据解读、核查建议、我的判断、原始文件”展示。</p></div></div><div class="guide-step"><span>3</span><div><h3>点击证据旁的页码</h3><p>打开巨潮资讯官方报告；按显示的页码在报告内自行查找。</p></div></div><div class="guide-step"><span>4</span><div><h3>点击判断与理由，再保存</h3><p>记录只保存在当前浏览器，可导出摘要。</p></div></div>`;
     } else if (topic === "colors") {
       content = `<h1>颜色与标记</h1><div class="color-key">${DATA.help.colors.map((c,i)=>{const cls=["teal","gold","grey","purple","red"][i]; return `<div class="color-item"><span class="swatch ${cls}"></span><div><strong>${esc(c.name)}</strong><p>${esc(c.meaning.split("。")[0])}</p></div></div>`;}).join("")}</div><h2>虚构演练</h2><p>星河演示科技全部为虚构，仅用于练习，不进入研究结果。</p>`;
     } else if (topic === "errors") {
