@@ -31,6 +31,59 @@
     "其他理由"
   ];
 
+  // 每个计算依次说明：算什么、怎样解读、与上方证据的关系。
+  const calcGuides = {
+    CX01: [
+      ["衡量每确认1元营业收入，当期实际收到多少销售现金。", "大于1表示当期销售收现高于确认收入，通常说明回款表现较好；同时要留意税费、票据和预收款的影响。", "把“收入大幅增长”与销售现金流入放在一起，检验增长是否只是账面收入。"],
+      ["看期末尚未收回的应收账款占前三季度累计收入的比例。", "比例较低说明收入大部分没有沉淀为期末应收账款；但占比低不等于没有信用风险，还要看账龄和客户结构。", "与1.03倍收现比相互补充：一个看现金收到了多少，一个看收入还有多少留在应收款里。"]
+    ],
+    CX02: [
+      ["计算合并净利润中有多少归属于母公司普通股股东。", "比例越低，意味着合并利润中由少数股东分享的部分越大，计算每股价值时不能把全部合并利润都给母公司股东。", "解释为何上面的归母净利润1,320.40亿元低于净利润合计1,965.32亿元。"],
+      ["衡量账面利润转成经营现金的程度。", "大于1表示经营现金高于合并净利润，利润有现金支持；现金流也会受折旧、营运资金和税费时点影响。", "为“高利润是否变成现金”提供直接参照，与本卡上方经营现金流和利润数据对应。"],
+      ["看经营现金在支付购建长期资产后还剩多少，是未计营运资金等项目前的简化口径。", "为正表示当期经营现金覆盖资本开支；它不等于可自由分红现金，也不能替代完整自由现金流。", "把利润和现金流继续追到再投资，提醒使用者高盈利仍需持续买设备、建产能。"]
+    ],
+    CX03: [
+      ["计算计入当期利润表的研发费用比上年同期增长多少。", "它反映当期费用化研发投入的增速，不等于研发投入总额增速。", "与上方“研发投入合计增长73.03%”对照，找出两者为何不同。"],
+      ["把利润表研发费用和新增开发支出资产相加，核对是否等于披露的研发投入合计。", "能够勾稽说明研发投入中一部分当期费用化，另一部分形成开发支出资产；是否恰当仍需看资本化条件。", "把上方三项数字一一对上，直接解释“总投入增长73%而研发费用增长36%”的差额来源。"]
+    ],
+    XH01: [
+      ["用归母净利润减去年报列出的归母非经常性损益，观察剩余利润大致是多少。", "结果为负说明账面归母净利润主要不是由所列非经常性损益之外的部分贡献；这是近似呈现，应以年报扣非指标为准。", "把上方“归母净利润为正、非经常性损益更高”的对应关系量化。"],
+      ["比较利润总额、净利润、归母净利润和所得税费用的方向与规模。", "所得税下降可以使净利润降幅小于利润总额降幅；归母与合并口径还要看少数股东。", "解释为何利润总额下降32.52%，归母净利润却能上升4.45%，提示不能只看最后一行利润。"]
+    ],
+    XH02: [
+      ["把第一、第二、第三季度经营现金流相加，看第四季度之前累计表现。", "前三季度合计为负，说明全年转正高度依赖第四季度；可能是季节性回款，也可能有年末集中确认因素。", "与上方全年正现金流对照，避免年度汇总数掩盖季度分布。"],
+      ["用全年经营现金流减归母净利润，看现金比账面利润多多少。", "差额反映利润与现金的偏离方向，但折旧、应收应付和税费时点都会影响，不能直接解释为利润质量好坏。", "与上方全年及季度现金流一起判断：现金虽高于利润，但来源集中在第四季度。"]
+    ],
+    XH03: [
+      ["比较报刊及广告业务收入与营业成本的同比方向，再联系毛利率下降。", "常见经营解释是成本上升导致毛利下降；但公司同时披露编辑费、制作费由销售费用改列成本，列报调整也会压低毛利率。", "把上方收入、成本、毛利率三项放在同一因果链中，并提醒区分真实经营变化与列报变化。"]
+    ],
+    GX01: [
+      ["把管理层文字中的销量方向与同一份年报产销量表的销量方向并排比较。", "文字称销量减少，表格却显示销售量增长11.03%，两者方向相反；收入仍下降说明价格、结构或统计口径可能在起作用。", "这是本卡最核心的矛盾对照，提示索要分产品销量和口径说明，不能直接认定造假。"]
+    ],
+    GX02: [
+      ["衡量每1元账面归母净利润对应多少经营现金净流入。", "约0.60元说明账面利润尚未等额转化为经营现金，差额可能来自应收、存货、应付、税费或收益归属。", "把上方归母净利润与经营现金流联系起来，解释为何收入下降、毛利率改善时仍要关注现金。"],
+      ["计算账面归母净利润高于经营现金的绝对差额。", "2.66亿元是本年需要解释的现金缺口规模；若能收回前期应收或增加应付，未来可能反向改善。", "与59.5%的比率是同一件事的两种表达：一个看比例，一个看金额。"]
+    ],
+    DEMO01: [
+      ["比较虚构本年收入130万元与上年100万元。", "虚构收入增长30%，供教学对比。", "虚构教学：建立收入扩张的背景。"],
+      ["比较虚构销售收现95万元与上年90万元。", "收现只增长5.56%，明显慢于收入30%。", "虚构教学：检验收入增长是否有同步现金支持。"],
+      ["比较虚构期末应收45万元与年初25万元。", "应收增长80%，快于收入和收现。", "虚构教学：与收现慢共同提示需要追问赊销政策；全部为虚构，不可引用。"]
+    ]
+  };
+
+  // 多期或多项目证据的轻量可视化。金额均为亿元，增长率均为百分数（毛利率变动为百分点）。
+  const visualCards = {
+    CX01: { title: "收入与销售收现：本期对上期", unit: "亿元", labels: ["营业收入", "销售收现"], series: [{ name: "2026前三季度", values: [2690.24, 2773.86], tone: "sage" }, { name: "上年同期", values: [320.84, 343.79], tone: "sand" }], insight: "本期收入与收现同步大幅上升，收现略高于收入。" },
+    CX02: { title: "利润归属、经营现金与资本开支", unit: "亿元", labels: ["归母净利润", "少数股东损益", "经营现金流", "购建长期资产"], series: [{ name: "2026前三季度", values: [1320.40, 644.92, 2547.51, 369.98], tone: "sage" }], insight: "合并利润并非全部归母公司股东；经营现金还要覆盖长期资产投入。" },
+    CX03: { title: "研发投入合计的内部构成", unit: "亿元", labels: ["研发投入合计", "研发费用", "开发支出增加"], series: [{ name: "2026前三季度", values: [110.71, 87.31, 23.40], tone: "sand" }], insight: "87.31＋23.40≈110.71亿元，费用与资本化部分共同构成研发投入。" },
+    XH01: { title: "归母利润、非经常性损益与扣除后余额", unit: "亿元", labels: ["归母净利润", "非经常性损益", "扣除后余额"], series: [{ name: "2025年", values: [0.4226, 0.5856, -0.1630], tone: "rose" }], insight: "所列非经常性损益高于归母净利润，扣除后余额约为负。" },
+    XH02: { title: "经营现金流在四个季度的分布", unit: "亿元", labels: ["第一季度", "第二季度", "第三季度", "第四季度"], series: [{ name: "2025年", values: [-0.7126, 0.4364, -0.0705, 1.9361], tone: "sage" }], insight: "前三季度合计为负，全年转正主要依靠第四季度。" },
+    XH03: { title: "报刊及广告业务同比变化", unit: "%", labels: ["营业收入", "营业成本"], series: [{ name: "同比变化", values: [-30.64, 30.87], tone: "rose" }], insight: "收入下降而成本上升；其中还包含费用改列成本的会计列报影响。" },
+    GX01: { title: "产销量表同比变化", unit: "%", labels: ["销售量", "生产量", "库存量"], series: [{ name: "同比变化", values: [11.03, 12.24, 25.04], tone: "sand" }], insight: "表格三项均为增长，与文字“主要产品销量减少”的方向相反，需核对口径。" },
+    GX02: { title: "收入、成本与经营现金同比变化", unit: "%", labels: ["营业收入", "营业成本", "经营现金流"], series: [{ name: "同比变化", values: [-23.92, -25.70, -26.97], tone: "rose" }], insight: "成本降幅大于收入，支持毛利率改善；经营现金降幅也较大。" },
+    DEMO01: { title: "虚构教学：本年与上年", unit: "万元", labels: ["营业收入", "销售收现", "应收账款"], series: [{ name: "虚构本年", values: [130, 95, 45], tone: "rose" }, { name: "虚构上年", values: [100, 90, 25], tone: "sand" }], insight: "全部为虚构数据：收入增长快于收现，应收账款增长更快。" }
+  };
+
   function esc(value) {
     return String(value ?? "")
       .replaceAll("&", "&amp;")
@@ -232,7 +285,10 @@
         </div>
         <div class="company-summary">
           <div><h2>${esc(company.name)} <small style="font-weight:500;color:var(--muted)">${esc(company.code)}</small></h2><p>${esc(company.industry)}</p></div>
-          <button class="btn btn-ghost btn-sm" type="button" data-action="show-company-facts">查看材料说明</button>
+          <div class="summary-actions">
+            ${company.website ? `<a class="official-site" href="${esc(company.website)}" target="_blank" rel="noopener noreferrer">${esc(company.websiteLabel || "访问公司官网")}<span aria-hidden="true">↗</span></a>` : ""}
+            <button class="btn btn-ghost btn-sm" type="button" data-action="show-company-facts">查看材料说明</button>
+          </div>
         </div>
         ${company.fictitious ? `<div class="fictitious-banner">教学演练｜以下名称、说法、数字和结论全部为虚构，不得引用到真实作业或投资判断。</div>` : ""}
         <div id="companyFacts" class="bar-panel hidden">
@@ -308,6 +364,40 @@
     renderCardDetail(cards.find(c => c.id === state.cardId));
   }
 
+  function renderVisual(card) {
+    const spec = visualCards[card.id];
+    if (!spec) return "";
+    const allValues = spec.series.flatMap(s => s.values);
+    const maxAbs = Math.max(...allValues.map(v => Math.abs(v)), 1);
+    const hasNegative = allValues.some(v => v < 0);
+    const fmt = v => {
+      if (spec.unit === "%") return `${v > 0 ? "+" : ""}${v.toFixed(2)}%`;
+      const digits = Math.abs(v) >= 100 ? 1 : 2;
+      return `${v > 0 && hasNegative ? "+" : ""}${v.toFixed(digits)}`;
+    };
+    return `<div class="visual-panel">
+      <div class="visual-head"><div><span class="eyebrow">证据可视化</span><h4>${esc(spec.title)}</h4></div><span class="visual-unit">单位：${esc(spec.unit)}</span></div>
+      ${spec.series.length > 1 ? `<div class="visual-legend">${spec.series.map((s, i) => `<span><i class="legend-dot ${s.tone}"></i>${esc(s.name)}</span>`).join("")}</div>` : ""}
+      <div class="visual-plot ${hasNegative ? "dual-sign" : ""}" role="img" aria-label="${esc(spec.title)}">
+        ${hasNegative ? `<div class="zero-line"></div>` : ""}
+        ${spec.labels.map((label, i) => `<div class="visual-group">
+          <div class="visual-bars">
+            ${spec.series.map(s => {
+              const v = s.values[i];
+              const ratio = Math.abs(v) / maxAbs;
+              const h = hasNegative ? ratio * 38 : ratio * 72;
+              const pos = v < 0 ? `top:50%;height:${h}%;` : `bottom:${hasNegative ? "50%" : "0"};height:${h}%;`;
+              const labelPos = v < 0 ? `top:calc(50% + ${h}% + 4px);` : `bottom:calc(${hasNegative ? "50%" : "0"} + ${h}% + 4px);`;
+              return `<div class="visual-column ${s.tone}"><span class="visual-value" style="${labelPos}">${esc(fmt(v))}</span><span class="visual-bar ${v < 0 ? "negative" : "positive"}" style="${pos}"></span></div>`;
+            }).join("")}
+          </div>
+          <span class="visual-label">${esc(label)}</span>
+        </div>`).join("")}
+      </div>
+      <p class="visual-insight"><strong>怎样看：</strong>${esc(spec.insight)}</p>
+    </div>`;
+  }
+
   function renderCardDetail(card) {
     const panel = document.getElementById("detailPanel");
     if (!panel || !card) return;
@@ -319,6 +409,8 @@
       note: existing?.note || ""
     };
     const claimDoc = company.documents[card.claimSource.doc];
+    const guides = calcGuides[card.id] || [];
+    const visualHtml = renderVisual(card);
     panel.innerHTML = `
       <header class="detail-head">
         <div class="kicker">
@@ -331,41 +423,59 @@
       </header>
       <div class="detail-body">
         <section class="detail-section">
-          <h3><span class="num">1</span>管理层说法与原文</h3>
-          <blockquote class="claim-box">“${esc(card.claim)}”<cite>${esc(claimDoc.short)}，第${card.claimSource.page}页，${esc(card.claimSource.name)}。卡片为便于阅读概括说法；原文区域保留披露摘录。</cite></blockquote>
-          <p style="margin:.65rem 0 .3rem;color:var(--muted);font-size:.78rem">披露摘录</p>
-          <div class="assessment" style="background:#fafbfc;border:1px solid #e1e6e9;border-radius:10px;padding:.75rem .8rem">${esc(card.claimSource.quote)}</div>
-          <button type="button" class="source-link secondary" style="border:0;margin-top:.65rem" data-source="${esc(card.claimSource.doc)}" data-page="${card.claimSource.page}">${claimDoc.url ? `打开原文第${card.claimSource.page}页` : "虚构原文无外部链接"}</button>
-        </section>
-        <section class="detail-section">
-          <h3><span class="num">2</span>相关会计数字</h3>
-          <div class="evidence-grid">
-            ${card.evidence.map(item => `<article class="fact">
-              <div class="fact-label">${esc(item.label)}${company.documents[item.doc].url ? `<button type="button" class="inline-source" data-source="${esc(item.doc)}" data-page="${item.page}">第${item.page}页</button>` : ""}</div>
-              <strong class="fact-value">${esc(item.value)}</strong>
-              <div class="fact-note">${esc(item.note)}</div>
-            </article>`).join("")}
+          <h3><span class="num">1</span>管理层说法与对应证据</h3>
+          <p class="pair-intro">左边是管理层怎样解释，右边是与这段解释有关的会计数字。点击任意数字右侧的页码，可直接打开带颜色标注的对应原文页。</p>
+          <div class="evidence-pair">
+            <div class="claim-pane">
+              <div class="pane-title"><span>管理层怎么说</span><small>${esc(claimDoc.short)} · 第${card.claimSource.page}页</small></div>
+              <blockquote class="claim-box">“${esc(card.claim)}”<cite>${esc(claimDoc.short)}，第${card.claimSource.page}页，${esc(card.claimSource.name)}。卡片为便于阅读概括说法；下方保留披露摘录。</cite></blockquote>
+              <div class="quote-label">披露原文摘录</div>
+              <div class="quote-excerpt">${esc(card.claimSource.quote)}</div>
+              <button type="button" class="source-link secondary" data-source="${esc(card.claimSource.doc)}" data-page="${card.claimSource.page}">${claimDoc.url ? `打开${claimDoc.annotated ? "标注" : ""}原文第${card.claimSource.page}页` : "虚构原文无外部链接"}</button>
+            </div>
+            <div class="facts-pane">
+              <div class="pane-title"><span>会计数字怎样对应</span><small>${claimDoc.annotated ? "原文数字已用暖金色标注" : "教学演练 · 全部虚构"}</small></div>
+              <div class="evidence-grid">
+                ${card.evidence.map((item, i) => `<article class="fact">
+                  <div class="fact-label"><span class="fact-match">对应 ${String(i + 1).padStart(2, "0")}</span>${esc(item.label)}${company.documents[item.doc].url ? `<button type="button" class="inline-source" data-source="${esc(item.doc)}" data-page="${item.page}">${company.documents[item.doc].annotated ? "标注" : "原文"}第${item.page}页</button>` : ""}</div>
+                  <strong class="fact-value">${esc(item.value)}</strong>
+                  <div class="fact-note">${esc(item.note)}</div>
+                </article>`).join("")}
+              </div>
+            </div>
           </div>
         </section>
         <section class="detail-section">
-          <h3><span class="num">3</span>可复算的关系</h3>
+          <h3><span class="num">2</span>这些数字怎样计算、有什么参考意义</h3>
+          <p class="pair-intro">每个计算先写清“算什么”，再解释“怎么看”，最后说明它与上方哪组说法和数字有关。</p>
           <div class="calc-list">
-            ${card.calculations.map(item => `<div class="calc-row"><strong>${esc(item.label)}</strong><span class="calc-formula">${esc(item.formula)}<br><small>${esc(item.note)}</small></span><span class="calc-result">${esc(item.result)}</span></div>`).join("")}
+            ${card.calculations.map((item, i) => {
+              const guide = guides[i] || [item.note, "请结合原始上下文理解该计算。", "该计算用于把上方相关数字转换成更便于比较的关系。"];
+              return `<article class="calc-card">
+                <div class="calc-top"><span class="calc-tag">计算 ${String(i + 1).padStart(2, "0")}</span><div><strong>${esc(item.label)}</strong><span class="calc-expression">${esc(item.formula)}</span></div><span class="calc-result">${esc(item.result)}</span></div>
+                <div class="calc-guide">
+                  <div><b>计算的是什么</b><p>${esc(guide[0])}</p></div>
+                  <div><b>结果怎样参考</b><p>${esc(guide[1])}</p></div>
+                  <div><b>与上方证据的关系</b><p>${esc(guide[2])}</p></div>
+                </div>
+                ${item.note ? `<p class="calc-note"><strong>口径提醒：</strong>${esc(item.note)}</p>` : ""}
+              </article>`;
+            }).join("")}
           </div>
+          ${visualHtml}
         </section>
         <section class="detail-section">
-          <h3><span class="num">4</span>如何理解这些证据</h3>
+          <h3><span class="num">3</span>如何综合理解这些证据</h3>
           <p class="assessment">${esc(card.assessment)}</p>
         </section>
         <section class="detail-section">
-          <h3><span class="num">5</span>人工智能的下一步建议</h3>
+          <h3><span class="num">4</span>后续核查建议</h3>
           <div class="ai-box">
-            <strong>以下是建议，不是证据，也不是最终结论</strong>
             <ul>${card.suggestions.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
           </div>
         </section>
         <section class="detail-section">
-          <h3><span class="num">6</span>我的复核判断</h3>
+          <h3><span class="num">5</span>我的复核判断</h3>
           <div class="review-box">
             <div class="decision-buttons" role="group" aria-label="选择判断">
               ${decisionOptions.map(d => `<button type="button" class="decision-btn ${draft.decision === d ? "active" : ""}" data-decision="${esc(d)}">${esc(d)}</button>`).join("")}
@@ -390,11 +500,11 @@
           </div>
         </section>
         <section class="detail-section">
-          <h3><span class="num">7</span>原始文件入口</h3>
+          <h3><span class="num">6</span>原始文件入口</h3>
           <div class="source-strip">
-            ${Object.entries(company.documents).filter(([,doc]) => doc.url).map(([id,doc]) => `<button type="button" class="source-link" data-source="${esc(id)}" data-page="1">${esc(doc.short)} · ${esc(doc.date)}</button>`).join("")}
+            ${Object.entries(company.documents).filter(([,doc]) => doc.url).map(([id,doc]) => `<button type="button" class="source-link" data-source="${esc(id)}" data-page="1">${esc(doc.short)} · ${esc(doc.date)}${doc.annotated ? " · 标注副本" : ""}</button>${doc.officialUrl && doc.annotated ? `<a class="source-link secondary" href="${esc(doc.officialUrl)}" target="_blank" rel="noopener noreferrer">官方原件</a>` : ""}`).join("")}
           </div>
-          <p class="source-note">按钮打开公开披露原件。若网络暂时不可用，请先核对卡片摘录，再到巨潮资讯网按公司代码、公告标题和日期搜索同一文件。</p>
+          <p class="source-note">标注副本以正式公开披露文件为基础，仅用暖金色底色标出本卡引用的数字与原文位置；彩色标注是系统添加，不属于官方原件。在线查看需网络，离线包内同样包含标注副本。</p>
         </section>
       </div>`;
     panel.querySelectorAll("[data-source]").forEach(btn => btn.addEventListener("click", () => openSource(btn.dataset.source, Number(btn.dataset.page || 1))));
