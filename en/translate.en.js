@@ -52,6 +52,7 @@
   }
 
   function translateTextNode(node) {
+    if (node.parentElement && node.parentElement.closest("[data-no-translate]")) return;
     const raw = node.nodeValue;
     if (!/[\u3400-\u9fff]/.test(raw)) return;
     const leading = /^\s/.test(raw) ? " " : "";
