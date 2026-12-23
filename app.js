@@ -750,6 +750,10 @@
     else if (state.page === "workbench") renderWorkbench();
     else if (state.page === "compare") renderCompare();
     else if (state.page === "guide") renderGuide();
+    else if (state.page === "scan") {
+      if (window.LiveScanner) window.LiveScanner.render();
+      else main.innerHTML = `<section class="page"><div class="empty-state"><strong>Live scanner unavailable</strong><p>This feature is available in the online version only.</p></div></section>`;
+    }
     bindCommon();
   }
 
@@ -784,7 +788,7 @@
     state.cardId = query.get("card") || companyById(linkedCompany).cards[0]?.id || null;
   }
   const linkedPage = query.get("page");
-  if (["home", "workbench", "compare", "guide"].includes(linkedPage)) state.page = linkedPage;
+  if (["home", "workbench", "compare", "guide", "scan"].includes(linkedPage)) state.page = linkedPage;
   if (query.get("guide")) state.guideTopic = query.get("guide");
   render();
   let tutorialSeen = false;
