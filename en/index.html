@@ -7,6 +7,7 @@
   <title>Evidence Workbench</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="english.css">
+  <link rel="stylesheet" href="../live-scan.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -24,6 +25,7 @@
     <button class="nav-item active" type="button" data-page="home">Home</button>
     <button class="nav-item" type="button" data-page="workbench">Evidence review</button>
     <button class="nav-item" type="button" data-page="compare">Comparison</button>
+    <button class="nav-item" type="button" data-page="scan" data-live-only="true">New company scan</button>
     <button class="nav-item" type="button" data-page="guide">User guide</button>
   </nav>
   <main id="main" tabindex="-1"></main>
@@ -49,5 +51,6 @@
   <script src="i18n.en.js"></script>
   <script src="translate.en.js"></script>
   <script src="../app.js"></script>
+  <script src="../live-scan.js" data-live-only="true"></script>
 </body>
 </html>
